@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Maker - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="shortcut icon" href="logo1.png">
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #fff;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 8px 12px;
+}
+
+.btn-login, .btn-signup {
+    background: #0072ff;
+    color: white;
+    border-radius: 5px;
+}
+
+.btn-login:hover, .btn-signup:hover {
+    background: #005bb5;
+}
+
+/* Hero Section */
+.header {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: white;
+}
+
+.header h1 {
+    font-size: 2.5em;
+}
+
+.header p {
+    font-size: 18px;
+}
+
+/* Features Section */
+.features {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+    gap: 40px;
+}
+
+.feature-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 250px;
+}
+
+.feature-item img {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+</style>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar bg-white">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="brand-and-toggler">
+                    <a href="index.html" class="navbar-brand">
+                        <img src="logo1.png" alt="" class="navbar-brand-icon">
+                        <span class="navbar-brand-text">CV<span>Maker.</span></span>
+                    </a>
+                    <a href="templatePage.php" style="margin-right: 70%;">Templates</a>
+                    <a href="login.php" class="btn-login">Login</a>
+                    <a href="signup.php" class="btn-signup">Signup</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="header bg-bright">
+        <div class="container text-center">
+            <h6 class="text-uppercase text-blue-dark fs-14 fw-6">Online Resume Builder</h6>
+            <h1 class="lg-title">Create a Resume that Stands Out!</h1>
+            <p class="text-dark fs-18">Use professional templates that follow exact resume rules that employers look for. Start now and land your dream job!</p>
+            <a href="resume.php" class="btn btn-primary text-uppercase">Create My Resume</a>
+            <img src="images/resume-template.avif" alt="Resume Templates">
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features bg-bright">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-item">
+                    <img src="images/feature-1.svg" alt="">
+                    <h5>Build Your Resume Quickly</h5>
+                    <p>Our resume builder makes the process easy and fast with pre-filled sections.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="images/feature-2.svg" alt="">
+                    <h5>Stand Out from the Crowd</h5>
+                    <p>Our templates are designed to help you pass the first round of recruitment.</p>
+                </div>
+                <div class="feature-item">
+                    <img src="images/feature-3.svg" alt="">
+                    <h5>100% Free & Easy to Use</h5>
+                    <p>No hidden fees! Start building your resume today.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark">
+        <div class="container text-center">
+            <p>&copy; 2024 CV Maker. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Template</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        .cv {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>CV Template</h1>
+
+<form id="cvForm">
+    <h2>Personal Information</h2>
+    <label>Name: <input type="text" id="name" required></label><br>
+    <label>Address: <input type="text" id="address" required></label><br>
+    <label>City, State, Zip: <input type="text" id="cityStateZip" required></label><br>
+    <label>Phone: <input type="text" id="phone" required></label><br>
+    <label>Email: <input type="email" id="email" required></label><br>
+    <label>LinkedIn: <input type="text" id="linkedin"></label><br>
+    <label>Website: <input type="text" id="website"></label><br>
+
+    <h2>Objective</h2>
+    <label>Objective: <textarea id="objective" required></textarea></label><br>
+
+    <h2>Education</h2>
+    <label>Degree: <input type="text" id="degree" required></label><br>
+    <label>Field of Study: <input type="text" id="fieldOfStudy" required></label><br>
+    <label>University: <input type="text" id="university" required></label><br>
+    <label>City, State: <input type="text" id="educationCityState" required></label><br>
+    <label>Graduation Dates: <input type="text" id="graduationDates" required></label><br>
+    <label>Relevant Coursework: <input type="text" id="coursework"></label><br>
+
+    <h2>Work Experience</h2>
+    <div id="workExperienceContainer">
+        <div class="workExperience">
+            <label>Job Title: <input type="text" class="jobTitle" required></label><br>
+            <label>Company: <input type="text" class="company" required></label><br>
+            <label>City, State: <input type="text" class="workCityState" required></label><br>
+            <label>Employment Dates: <input type="text" class="jobDates" required></label><br>
+            <label>Responsibilities: <textarea class="responsibilities" required></textarea></label><br>
+            <button type="button" onclick="removeWorkExperience(this)">Remove</button>
+            <hr>
+        </div>
+    </div>
+    <button type="button" onclick="addWorkExperience()">Add Work Experience</button><br>
+
+    <h2>Skills</h2>
+    <label>Skills: <input type="text" id="skills" required></label><br>
+
+    <h2>Certifications</h2>
+    <div id="certificationsContainer">
+        <div class="certification">
+            <label>Certification Name: <input type="text" class="certName" required></label><br>
+            <label>Issuing Organization: <input type="text" class="certOrg" required></label><br>
+            <label>Date: <input type="text" class="certDate" required></label><br>
+            <button type="button" onclick="removeCertification(this)">Remove</button>
+            <hr>
+        </div>
+    </div>
+    <button type="button" onclick="addCertification()">Add Certification</button><br>
+
+    <h2>Projects</h2>
+    <div id="projectsContainer">
+        <div class="project">
+            <label>Project Title: <input type="text" class="projectTitle" required></label><br>
+            <label>Description: <textarea class="projectDescription" required></textarea></label><br>
+            <button type="button" onclick="removeProject (this)">Remove</button>
+            <hr>
+        </div>
+    </div>
+    <button type="button" onclick="addProject()">Add Project</button><br>
+
+    <h2>Volunteer Experience</h2>
+    <div id="volunteerExperienceContainer">
+        <div class="volunteerExperience">
+            <label>Volunteer Role: <input type="text" class="volunteerRole" required></label><br>
+            <label>Organization: <input type="text" class="volunteerOrg" required></label><br>
+            <label>City, State: <input type="text" class="volunteerCityState" required></label><br>
+            <label>Volunteer Dates: <input type="text" class="volunteerDates" required></label><br>
+            <label>Responsibilities: <textarea class="volunteerResponsibilities" required></textarea></label><br>
+            <button type="button" onclick="removeVolunteerExperience(this)">Remove</button>
+            <hr>
+        </div>
+    </div>
+    <button type="button" onclick="addVolunteerExperience()">Add Volunteer Experience</button><br>
+
+    <button type="submit">Generate CV</button>
+</form>
+
+<div id="cvOutput" class="cv hidden"></div>
+
+<script>
+    function addWorkExperience() {
+        const container = document.getElementById('workExperienceContainer');
+        const newExperience = document.createElement('div');
+        newExperience.classList.add('workExperience');
+        newExperience.innerHTML = `
+            <label>Job Title: <input type="text" class="jobTitle" required></label><br>
+            <label>Company: <input type="text" class="company" required></label><br>
+            <label>City, State: <input type="text" class="workCityState" required></label><br>
+            <label>Employment Dates: <input type="text" class="jobDates" required></label><br>
+            <label>Responsibilities: <textarea class="responsibilities" required></textarea></label><br>
+            <button type="button" onclick="removeWorkExperience(this)">Remove</button>
+            <hr>
+        `;
+        container.appendChild(newExperience);
+    }
+
+    function removeWorkExperience(button) {
+        button.parentElement.remove();
+    }
+
+    function addCertification() {
+        const container = document.getElementById('certificationsContainer');
+        const newCertification = document.createElement('div');
+        newCertification.classList.add('certification');
+        newCertification.innerHTML = `
+            <label>Certification Name: <input type="text" class="certName" required></label><br>
+            <label>Issuing Organization: <input type="text" class="certOrg" required></label><br>
+            <label>Date: <input type="text" class="certDate" required></label><br>
+            <button type="button" onclick="removeCertification(this)">Remove</button>
+            <hr>
+        `;
+        container.appendChild(newCertification);
+    }
+
+    function removeCertification(button) {
+        button.parentElement.remove();
+    }
+
+    function addProject() {
+        const container = document.getElementById('projectsContainer');
+        const newProject = document.createElement('div');
+        newProject.classList.add('project');
+        newProject.innerHTML = `
+            <label>Project Title: <input type="text" class="projectTitle" required></label><br>
+            <label>Description: <textarea class="projectDescription" required></textarea></label><br>
+            <button type="button" onclick="removeProject(this)">Remove</button>
+            <hr>
+        `;
+        container.appendChild(newProject);
+    }
+
+    function removeProject(button) {
+        button.parentElement.remove();
+    }
+
+    function addVolunteerExperience() {
+        const container = document.getElementById('volunteerExperienceContainer');
+        const newVolunteer = document.createElement('div');
+        newVolunteer.classList.add('volunteerExperience');
+        newVolunteer.innerHTML = `
+            <label>Volunteer Role: <input type="text" class="volunteerRole" required></label><br>
+            <label>Organization: <input type="text" class="volunteerOrg" required></label><br>
+            <label>City, State: <input type="text" class="volunteerCityState" required></label><br>
+            <label>Volunteer Dates: <input type="text" class="volunteerDates" required></label><br>
+            <label>Responsibilities: <textarea class="volunteerResponsibilities" required></textarea></label><br>
+            <button type="button" onclick="removeVolunteerExperience(this)">Remove</button>
+            <hr>
+        `;
+        container.appendChild(newVolunteer);
+    }
+
+    function removeVolunteerExperience(button) {
+        button.parentElement.remove();
+    }
+
+    document.getElementById('cvForm').onsubmit = function(event) {
+        event.preventDefault();
+        const cvOutput = document.getElementById('cvOutput');
+        cvOutput.classList.remove('hidden');
+        cvOutput.innerHTML = `
+            <h2>${document.getElementById('name').value}</h2>
+            <p>${document.getElementById('address').value}</p>
+            <p>${document.getElementById('cityStateZip').value}</p>
+            <p>${document.getElementById('phone').value}</p>
+            <p>${document.getElementById('email').value}</p>
+            <p>LinkedIn: ${document.getElementById('linkedin').value}</p>
+            <p>Website: ${document.getElementById('website').value}</p>
+
+            <h3>Objective</h3>
+            <p>${document.getElementById('objective').value}</p>
+
+            <h3>Education</h3>
+            <p>${document.getElementById('degree').value} in ${document.getElementById('fieldOfStudy').value}</p>
+            <p>${document.getElementById('university').value}, ${document.getElementById('educationCityState').value}</p>
+            <p>${document.getElementById('graduationDates').value}</p>
+            <p>Relevant Coursework: ${document.getElementById('coursework').value}</p>
+
+            <h3>Work Experience</h3>
+        `;
+        const workExperiences = document.querySelectorAll('.workExperience');
+        workExperiences.forEach(exp => {
+            cvOutput.innerHTML += `
+                <p>${exp.querySelector('.jobTitle').value}</p>
+                <p>${exp.querySelector('.company').value}, ${exp.querySelector('.workCityState').value}</p>
+                <p>${exp.querySelector('.jobDates').value}</p>
+                <p>Responsibilities: ${exp.querySelector('.responsibilities').value}</p>
+            `;
+        });
+
+        cvOutput.innerHTML += `<h3>Skills</h3><p>${document.getElementById('skills').value}</p>`;
+
+        cvOutput.innerHTML += `<h3>Certifications</h3>`;
+        const certifications = document.querySelectorAll('.certification');
+        certifications.forEach(cert => {
+            cvOutput.innerHTML += `
+                <p>${cert.querySelector('.certName').value} - ${cert.querySelector('.certOrg').value} (${cert.querySelector('.certDate').value})</p>
+            `;
+        });
+
+        cvOutput.innerHTML += `<h3>Projects</h3>`;
+        const projects = document.querySelectorAll('.project');
+        projects.forEach(proj => {
+            cvOutput.innerHTML += `
+                <p>${proj.querySelector('.projectTitle').value}</p>
+                <p>${proj.querySelector('.projectDescription').value}</p>
+            `;
+        });
+
+        cvOutput.innerHTML += `<h3>Volunteer Experience</h3>`;
+        const volunteerExperiences = document.querySelectorAll('.volunteerExperience');
+        volunteerExperiences.forEach(vol => {
+            cvOutput.innerHTML += `
+                <p>${vol.querySelector('.volunteerRole').value}</p>
+                <p>${vol.querySelector('.volunteerOrg').value}, ${vol.querySelector('.volunteerCityState').value}</p>
+                <p>${vol.querySelector('.volunteerDates').value}</p>
+                <p>Responsibilities: ${vol.querySelector('.volunteerResponsibilities').value}</p>
+            `;
+        });
+    };
+</script>
+
+</body>
+</html>
